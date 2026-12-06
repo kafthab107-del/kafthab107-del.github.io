@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AFTHAB — Digital Marketer and WordPress Developer. Explore my website projects, SEO and digital marketing skills.">
+<title>AFTHAB — Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --cream:#e9e0d1;
+ --brown:#292019;
+ --muted:#786b5d;
+ --light:#f7f2e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--cream);
+ color:var(--brown);
+ font-family:'Manrope',Arial,sans-serif;
+ overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+header{
+ position:fixed;
+ top:0;left:0;width:100%;
+ padding:22px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ z-index:100;
+ background:rgba(233,224,209,.88);
+ backdrop-filter:blur(15px);
+}
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+nav{display:flex;gap:25px}
+nav a{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+nav a:hover{opacity:.5}
+.hero-scroll{height:180vh}
+.hero{
+ position:sticky;
+ top:0;
+ height:100svh;
+ min-height:550px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ perspective:1200px;
+}
+.eyebrow{
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:800;
+ text-transform:uppercase;
+}
+.hero-title{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(70px,21vw,350px);
+ line-height:.95;
+ letter-spacing:-.085em;
+ padding-right:.085em;
+ font-weight:700;
+ position:absolute;
+ top:17%;
+}
+.hero-title span{
+ display:inline-block;
+ animation:letterReveal 1.2s both;
+}
+.hero-title span:nth-child(2){animation-delay:.1s}
+.hero-title span:nth-child(3){animation-delay:.2s}
+.hero-title span:nth-child(4){animation-delay:.3s}
+.hero-title span:nth-child(5){animation-delay:.4s}
+.hero-title span:nth-child(6){animation-delay:.5s}
+
+@keyframes letterReveal{
+ from{transform:translateY(100px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+.device-wrap{
+ width:min(53vw,650px);
+ position:relative;
+ z-index:2;
+ transform-style:preserve-3d;
+ margin-top:100px;
+}
+.laptop{
+ animation:float 5s ease-in-out infinite;
+ transform-style:preserve-3d;
+}
+.screen{
+ background:#171717;
+ border:9px solid #272727;
+ border-radius:14px 14px 5px 5px;
+ aspect-ratio:16/10;
+ padding:5px;
+ box-shadow:0 25px 65px #30241945;
+}
+.display{
+ height:100%;
+ background:#b5c5a7;
+ color:#1c2c20;
+ border-radius:4px;
+ padding:7%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+.display small{
+ font-size:clamp(6px,1vw,12px);
+ letter-spacing:3px;
+}
+.display h2{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(22px,5vw,76px);
+ line-height:.95;
+ letter-spacing:-.06em;
+ margin:15px 0;
+}
+.display p{
+ font-size:clamp(7px,1vw,12px);
+}
+.base{
+ height:20px;
+ width:116%;
+ margin-left:-8%;
+ background:linear-gradient(#bdbdbd,#666);
+ border-radius:0 0 40% 40%;
+}
+.shadow{
+ width:85%;
+ height:22px;
+ margin:30px auto 0;
+ background:#493c3050;
+ filter:blur(20px);
+ border-radius:50%;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateZ(-7deg)}
+ 50%{transform:translateY(-18px) rotateZ(-5deg)}
+}
+.hero-bottom{
+ position:absolute;
+ bottom:5%;
+ width:88%;
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+}
+.hero-bottom h2{
+ font-size:clamp(16px,2vw,28px);
+ max-width:420px;
+ letter-spacing:-1px;
+}
+.scroll-label{
+ font-size:10px;
+ letter-spacing:2px;
+ text-align:right;
+}
+.marquee{
+ overflow:hidden;
+ background:var(--brown);
+ color:var(--cream);
+ padding:22px 0;
+}
+.marquee-track{
+ display:flex;
+ width:max-content;
+ animation:marquee 25s linear infinite;
+}
+.marquee span{
+ font-size:clamp(22px,4vw,50px);
+ font-weight:700;
+ white-space:nowrap;
+ padding-right:40px;
+}
+@keyframes marquee{
+ to{transform:translateX(-50%)}
+}
+section.content{padding:110px 7%}
+.section-label{
+ font-size:12px;
+ letter-spacing:3px;
+ font-weight:800;
+ margin-bottom:30px;
+}
+.big-heading{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(42px,8vw,115px);
+ line-height:.98;
+ letter-spacing:-.065em;
+ margin-bottom:35px;
+}
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:60px;
+ align-items:center;
+}
+.about-grid p{
+ font-size:18px;
+ line-height:1.9;
+ color:var(--muted);
+}
+.about-art{
+ min-height:350px;
+ background:var(--brown);
+ color:var(--cream);
+ display:grid;
+ place-items:center;
+ border-radius:4px;
+}
+.about-art span{
+ font-size:clamp(100px,20vw,280px);
+ font-weight:800;
+ letter-spacing:-15px;
+}
+.work{background:var(--light)}
+.project-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:40px 25px;
+}
+.project-visual{
+ aspect-ratio:4/3;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ perspective:900px;
+}
+.coffer{background:#b6c5b1}
+.biryani{background:#c99970}
+.avoca{background:#8b9c76}
+.seo{background:#c7b9aa}
+.mockup{
+ width:78%;
+ aspect-ratio:16/10;
+ background:#f7f7f2;
+ border:6px solid #292929;
+ border-radius:8px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:15px;
+ box-shadow:0 20px 45px #0003;
+ transform:rotateX(12deg) rotateY(-12deg) rotateZ(-5deg);
+ transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.project:hover .mockup{
+ transform:rotateX(0) rotateY(0) rotateZ(0) scale(1.1);
+}
+.mockup strong{
+ font-size:clamp(20px,4vw,55px);
+ letter-spacing:-2px;
+}
+.mockup small{
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:10px;
+}
+.project-info{
+ padding:18px 0;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ align-items:center;
+}
+.project-info h3{font-size:24px}
+.project-info p{
+ font-size:12px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.arrow{font-size:30px}
+.skill-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.skill{
+ padding:30px;
+ border:1px solid #29201930;
+ transition:.3s;
+}
+.skill:hover{
+ background:var(--brown);
+ color:var(--cream);
+ transform:translateY(-5px);
+}
+.skill small{opacity:.65}
+.skill h3{font-size:22px;margin-top:25px}
+.contact{
+ background:var(--brown);
+ color:var(--cream);
+ text-align:center;
+}
+.contact p{
+ max-width:600px;
+ margin:0 auto 35px;
+ line-height:1.8;
+}
+.button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:17px 28px;
+ border:1px solid currentColor;
+ border-radius:100px;
+ font-size:13px;
+ font-weight:800;
+ transition:.3s;
+ margin:5px;
+}
+.button:hover{
+ background:var(--cream);
+ color:var(--brown);
+}
+footer{
+ background:var(--brown);
+ color:var(--cream);
+ padding:25px 7%;
+ border-top:1px solid #ffffff25;
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+}
+.reveal{
+ transition:opacity .9s,transform .9s;
+}
+.js .reveal{
+ opacity:0;
+ transform:translateY(55px);
+}
+.js .reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+.progress{
+ position:fixed;
+ top:0;left:0;
+ height:3px;
+ background:#9c704d;
+ width:0;
+ z-index:200;
+}
+@media(max-width:700px){
+ header{padding:18px 5%}
+ nav{gap:13px}
+ nav a{font-size:9px}
+ .logo{font-size:19px}
+ .hero-title{top:24%;font-size:22vw}
+ .device-wrap{width:77vw;margin-top:40px}
+ .hero-bottom{align-items:start}
+ .hero-bottom h2{max-width:230px}
+ section.content{padding:75px 6%}
+ .about-grid,.project-grid{grid-template-columns:1fr;gap:25px}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
+ .skill{padding:20px}
+ .skill h3{font-size:17px}
+ .about-art{min-height:240px}
+ footer{gap:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+ }
+ .hero-scroll{height:auto}
+ .hero{position:relative}
+ .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+ <a class="logo" href="#home">AFTHAB.</a>
+ <nav aria-label="Main navigation">
+  <a href="#about">ABOUT</a>
+  <a href="#work">WORK</a>
+  <a href="#skills">SKILLS</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<main>
+
+<div class="hero-scroll" id="home">
+ <section class="hero">
+
+  <h1 class="hero-title" aria-label="AFTHAB">
+   <span>A</span><span>F</span><span>T</span><span>H</span><span>A</span><span>B</span>
+  </h1>
+
+  <div class="device-wrap" id="device">
+   <div class="laptop">
+    <div class="screen">
+     <div class="display">
+      <small>AFTHAB — DIGITAL STUDIO</small>
+      <h2>DESIGN.<br>DEVELOP.<br>GROW.</h2>
+      <p>Creating meaningful digital experiences.</p>
+     </div>
+    </div>
+    <div class="base"></div>
+   </div>
+   <div class="shadow"></div>
+  </div>
+
+  <div class="hero-bottom">
+   <div>
+    <p class="eyebrow">Available for opportunities</p>
+    <h2>Digital Marketer & WordPress Developer.</h2>
+   </div>
+   <a href="#about" class="scroll-label">
+    SCROLL TO EXPLORE<br><br>↓
+   </a>
+  </div>
+
+ </section>
+</div>
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>DESIGN ✳ DEVELOP ✳ SEO ✳ DIGITAL MARKETING ✳ WORDPRESS ✳</span>
+  <span aria-hidden="true">DESIGN ✳ DEVELOP ✳ SEO ✳ DIGITAL MARKETING ✳ WORDPRESS ✳</span>
+ </div>
+</div>
+
+<section class="content" id="about">
+ <p class="section-label reveal">01 / ABOUT ME</p>
+ <div class="about-grid">
+  <div class="reveal">
+   <h2 class="big-heading">Creative.<br>Curious.<br>Digital.</h2>
+   <p>
+    I'm AFTHAB, an aspiring Digital Marketer and WordPress
+    Developer based in India. With a Bachelor of Commerce
+    degree and training in digital marketing, I combine
+    business knowledge with creative website development.
+    I'm passionate about building engaging websites,
+    search visibility and meaningful digital experiences.
+   </p>
+  </div>
+  <div class="about-art reveal">
+   <span>AF.</span>
+  </div>
+ </div>
+</section>
+
+<section class="content work" id="work">
+ <p class="section-label reveal">02 / SELECTED WORK</p>
+ <h2 class="big-heading reveal">Projects<br>& Experiments.</h2>
+
+ <div class="project-grid">
+
+  <a class="project reveal" href="https://coffer.macoads.com/" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual coffer">
+    <div class="mockup">
+     <strong>COFFER</strong>
+     <small>THE DESTINATION OF NEEDS</small>
+    </div>
+   </div>
+   <div class="project-info">
+    <div>
+     <h3>COFFER</h3>
+     <p>WordPress / WooCommerce / E-commerce</p>
+    </div>
+    <span class="arrow">↗</span>
+   </div>
+  </a>
+
+  <a class="project reveal" href="https://biryaniconnection.42web.io/" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual biryani">
+    <div class="mockup">
+     <strong>BIRYANI<br>CONNECTION</strong>
+     <small>FOOD & RESTAURANT</small>
+    </div>
+   </div>
+   <div class="project-info">
+    <div>
+     <h3>Biryani Connection</h3>
+     <p>Restaurant Website / Web Design</p>
+    </div>
+    <span class="arrow">↗</span>
+   </div>
+  </a>
+
+  <a class="project reveal" href="https://avoca-dose.store/" target="_blank" rel="noopener noreferrer">
+   <div class="project-visual avoca">
+    <div class="mockup">
+     <strong>AVOCA<br>DOSE.</strong>
+     <small>BRAND WEBSITE CONCEPT</small>
+    </div>
+   </div>
+   <div class="project-info">
+    <div>
+     <h3>Avoca-Dose</h3>
+     <p>WordPress / Brand Website</p>
+    </div>
+    <span class="arrow">↗</span>
+   </div>
+  </a>
+
+  <article class="project reveal">
+   <div class="project-visual seo">
+    <div class="mockup">
+     <strong>SEARCH.<br>OPTIMIZE.</strong>
+     <small>DIGITAL MARKETING</small>
+    </div>
+   </div>
+   <div class="project-info">
+    <div>
+     <h3>SEO & Content</h3>
+     <p>Keyword Research / On-Page SEO</p>
+    </div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section class="content" id="skills">
+ <p class="section-label reveal">03 / MY SKILLS</p>
+ <h2 class="big-heading reveal">What I Do.</h2>
+
+ <div class="skill-grid">
+  <div class="skill reveal"><small>01</small><h3>WordPress</h3></div>
+  <div class="skill reveal"><small>02</small><h3>WooCommerce</h3></div>
+  <div class="skill reveal"><small>03</small><h3>Elementor</h3></div>
+  <div class="skill reveal"><small>04</small><h3>SEO</h3></div>
+  <div class="skill reveal"><small>05</small><h3>Google Ads</h3></div>
+  <div class="skill reveal"><small>06</small><h3>Meta Ads</h3></div>
+  <div class="skill reveal"><small>07</small><h3>Google Analytics</h3></div>
+  <div class="skill reveal"><small>08</small><h3>Social Media</h3></div>
+  <div class="skill reveal"><small>09</small><h3>Content Marketing</h3></div>
+ </div>
+</section>
+
+<section class="content contact" id="contact">
+ <p class="section-label reveal">04 / GET IN TOUCH</p>
+ <h2 class="big-heading reveal">Let's create<br>something.</h2>
+ <p class="reveal">
+  Open to entry-level digital marketing and WordPress
+  development opportunities in the UAE, and freelance projects.
+ </p>
+ <div class="reveal">
+  <a class="button" href="mailto:kafthab107@gmail.com">EMAIL ME ↗</a>
+  <a class="button" href="#work">VIEW PROJECTS ↗</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <span>© 2026 AFTHAB.</span>
+ <a href="#home">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.08});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const device = document.getElementById('device');
+const hero = document.querySelector('.hero-scroll');
+const progress = document.getElementById('progress');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateScroll(){
+ const scroll = window.scrollY;
+ const max = document.documentElement.scrollHeight - window.innerHeight;
+ progress.style.width = (max > 0 ? scroll/max*100 : 0) + '%';
+
+ if(!reduced.matches){
+  const distance = Math.max(hero.offsetHeight-window.innerHeight,1);
+  const p = Math.min(Math.max(scroll/distance,0),1);
+  device.style.transform =
+   `translateY(${p*75}px) rotateY(${p*38}deg) rotateX(${p*18}deg) scale(${1+p*.18})`;
+ }else{
+  device.style.transform = '';
+ }
+}
+
+window.addEventListener('scroll',updateScroll,{passive:true});
+window.addEventListener('resize',updateScroll);
+updateScroll();
+</script>
+
+</body>
+</html>
